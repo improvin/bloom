@@ -1,0 +1,341 @@
+{
+  "name": "Bloom – SI product design",
+  "version": 1,
+  "color": {
+    "note": "A company theme has two colours: brand-primary (the brand colour) and brand-secondary (a set hex code). Its hover colour is always brand-primary under a 25% black overlay. Every other colour is the same for every company. The first theme, Hankkija Puntari, is Kenobi's default.",
+    "themes": [
+      {
+        "id": "hankkija",
+        "name": "Hankkija Puntari (default)"
+      },
+      {
+        "id": "commonfields",
+        "name": "Commonfields (demo)"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "brand-primary",
+        "value": {
+          "hankkija": "#b7c868",
+          "commonfields": "#ffa866"
+        },
+        "usage": "The company's brand colour: primary buttons, links, selected and focus states, the text being typed. Dark text (text-secondary) on it. Hovered, it is this colour under a 25% black overlay (overlay-hover), never a colour of its own."
+      },
+      {
+        "name": "brand-secondary",
+        "value": {
+          "hankkija": "#da8a1b",
+          "commonfields": "#88b792"
+        },
+        "usage": "The company's second colour, a set hex code, for accents beside brand-primary. Not used by a component yet. Dark text (text-secondary) on it."
+      },
+      {
+        "name": "success",
+        "value": "#5fc077",
+        "usage": "Done, saved, positive change."
+      },
+      {
+        "name": "error",
+        "value": "#f06464",
+        "usage": "Errors and destructive actions. Lightened from Sprout's #ec5757 so error text reaches 4.5:1 on both surfaces."
+      },
+      {
+        "name": "warning",
+        "value": "#f5bf42",
+        "usage": "Needs attention, not yet wrong."
+      },
+      {
+        "name": "accent",
+        "value": "#7fb3d5",
+        "usage": "The third ActivityTag colour, after brand-primary and brand-secondary: a soft blue that is none of the states and none of either theme's brand colours. Activity only, never a state."
+      },
+      {
+        "name": "surface-foreground",
+        "value": "#1e1e1e",
+        "usage": "Cards, menus, dialogs: anything raised above the page. Tailwind: bg-foreground."
+      },
+      {
+        "name": "surface-background",
+        "value": "#2a2a2a",
+        "usage": "The page behind the cards. Tailwind: bg-background."
+      },
+      {
+        "name": "surface-hover",
+        "value": "rgba(0, 0, 0, 0.25)",
+        "usage": "Black overlay over any fill while hovered (overlay-hover), or a row's hover fill (bg-hover)."
+      },
+      {
+        "name": "surface-pressed",
+        "value": "rgba(0, 0, 0, 0.4)",
+        "usage": "Black overlay over any fill while pressed (overlay-pressed)."
+      },
+      {
+        "name": "surface-backdrop",
+        "value": "rgba(0, 0, 0, 0.55)",
+        "usage": "Behind a dialog or a pop-up page."
+      },
+      {
+        "name": "text-primary",
+        "value": "#ffffff",
+        "usage": "Body text and icons on both surfaces. Tailwind: text-primary."
+      },
+      {
+        "name": "text-secondary",
+        "value": "#1e1e1e",
+        "usage": "Dark text on brand-primary, success, warning and other light fills."
+      },
+      {
+        "name": "text-tertiary",
+        "value": "#929292",
+        "usage": "Supporting text: meta, captions, placeholders. Lightened from Sprout's #8a8a8a to reach 4.5:1 on both surfaces."
+      },
+      {
+        "name": "text-disabled",
+        "value": "#555555",
+        "usage": "Disabled text and icons. Fails 4.5:1 on purpose: disabled controls are exempt."
+      },
+      {
+        "name": "border-primary",
+        "value": "#2a2a2a",
+        "usage": "Dividers on foreground surfaces."
+      },
+      {
+        "name": "border-secondary",
+        "value": "#1e1e1e",
+        "usage": "Dividers on background surfaces."
+      },
+      {
+        "name": "border-tertiary",
+        "value": "#8a8a8a",
+        "usage": "Field and menu outlines: the visible edge of a control."
+      },
+      {
+        "name": "border-selected-field",
+        "value": "#000000",
+        "usage": "A selected field's outline."
+      },
+      {
+        "name": "ring-offset-background",
+        "value": "#2a2a2a",
+        "usage": "The gap between a focus ring and its control: the page background."
+      },
+      {
+        "name": "grey-100",
+        "value": "#f9f6ee",
+        "usage": "Reading text in long passages only (a transcript, an Agent message, a report's body): a warm off-white, softer than text-primary over many lines. Labels, titles, buttons and short text use text-primary (#ffffff)."
+      },
+      {
+        "name": "grey-200",
+        "value": "#8a8a8a",
+        "usage": "Primitive. Only where no semantic colour fits."
+      },
+      {
+        "name": "grey-300",
+        "value": "#555555",
+        "usage": "Primitive. Disabled outlines."
+      },
+      {
+        "name": "grey-400",
+        "value": "#2a2a2a",
+        "usage": "Primitive. Only where no semantic colour fits."
+      },
+      {
+        "name": "grey-500",
+        "value": "#1e1e1e",
+        "usage": "Primitive. Only where no semantic colour fits."
+      },
+      {
+        "name": "crop-malt",
+        "value": "#ffa866",
+        "usage": "Malting barley on the field map and rotation bar. The crop palette is not approved yet."
+      },
+      {
+        "name": "crop-barley",
+        "value": "#88b792",
+        "usage": "Barley on the field map and rotation bar."
+      },
+      {
+        "name": "crop-winter-wheat",
+        "value": "#e39b6b",
+        "usage": "Winter wheat on the field map and rotation bar."
+      },
+      {
+        "name": "crop-wheat",
+        "value": "#ffaf90",
+        "usage": "Wheat on the field map and rotation bar."
+      },
+      {
+        "name": "crop-oat",
+        "value": "#f5bf42",
+        "usage": "Oats on the field map and rotation bar."
+      },
+      {
+        "name": "crop-rye",
+        "value": "#ffcdb4",
+        "usage": "Rye on the field map and rotation bar."
+      },
+      {
+        "name": "crop-rapeseed",
+        "value": "#e6e36b",
+        "usage": "Rapeseed on the field map and rotation bar."
+      },
+      {
+        "name": "crop-legume",
+        "value": "#f9f6ee",
+        "usage": "Legumes on the field map and rotation bar."
+      },
+      {
+        "name": "crop-other",
+        "value": "#8a8a8a",
+        "usage": "Any other crop on the field map and rotation bar."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [
+      {
+        "family": "Mikro",
+        "file": "fonts/Mikro-Regular.woff2",
+        "weight": "400",
+        "style": "normal"
+      },
+      {
+        "family": "Mikro",
+        "file": "fonts/Mikro-Medium.woff2",
+        "weight": "500 700",
+        "style": "normal"
+      }
+    ],
+    "families": {
+      "sans": "\"Mikro\", \"Helvetica Neue\", ui-sans-serif, sans-serif"
+    },
+    "groups": [
+      {
+        "name": "Text",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "display",
+            "fontSize": "28px",
+            "lineHeight": "36px",
+            "sample": "Today's price",
+            "usage": "The login title, a field's big figure. Tailwind: text-display."
+          },
+          {
+            "name": "2xl",
+            "fontSize": "20px",
+            "lineHeight": "28px",
+            "sample": "Farmers",
+            "usage": "Page titles. Tailwind: text-2xl."
+          },
+          {
+            "name": "lg",
+            "fontSize": "18px",
+            "lineHeight": "28px",
+            "sample": "Contracts",
+            "usage": "Card and dialog titles. Tailwind: text-lg."
+          },
+          {
+            "name": "base",
+            "fontSize": "16px",
+            "lineHeight": "24px",
+            "fontWeight": 400,
+            "sample": "Call the farmer about the new price.",
+            "usage": "Body text and medium buttons. Tailwind: text-base."
+          },
+          {
+            "name": "sm",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": 400,
+            "sample": "Dense lists and table cells.",
+            "usage": "Dense rows. Tailwind: text-sm."
+          },
+          {
+            "name": "small",
+            "fontSize": "13px",
+            "lineHeight": "20px",
+            "fontWeight": 400,
+            "sample": "Updated 2 hours ago",
+            "usage": "Sprout body small: row meta, captions, small buttons. Tailwind: text-small."
+          },
+          {
+            "name": "label-caps",
+            "fontSize": "13px",
+            "lineHeight": "20px",
+            "fontWeight": 500,
+            "sample": "TODAY'S PRICE",
+            "usage": "Section labels, in capitals. Tailwind: label-caps."
+          },
+          {
+            "name": "xsmall",
+            "fontSize": "11px",
+            "lineHeight": "16px",
+            "fontWeight": 500,
+            "sample": "FARMERS / ANNA",
+            "usage": "Sprout xsmall: breadcrumbs, menu headings, small meta. Tailwind: text-xsmall."
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "note": "More space between groups than inside them. Nothing inside a section is wider apart than space-cards, so space-section always reads as the break.",
+    "tokens": [
+      {
+        "name": "space-section",
+        "value": "24px",
+        "usage": "Between a page's sections, and a dialog's or panel's groups. Tailwind: gap-section."
+      },
+      {
+        "name": "space-cards",
+        "value": "16px",
+        "usage": "Between cards in a grid or stack, and between blocks or fields inside a card, form or dialog. Tailwind: gap-cards."
+      },
+      {
+        "name": "space-inline",
+        "value": "8px",
+        "usage": "Between chips, counts or buttons in a row, and between the rows of a list: farmer rows in My farmers, tasks in My tasks. Tailwind: gap-inline."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": [
+      {
+        "name": "radius-sm",
+        "value": "4px",
+        "usage": "Focus outlines on text, tiny marks."
+      },
+      {
+        "name": "radius-md",
+        "value": "8px",
+        "usage": "Dropdown options, fields, small tiles."
+      },
+      {
+        "name": "radius-lg",
+        "value": "12px",
+        "usage": "Every card, menu and dialog. Cards are always rounded-lg, never rounded-xl."
+      },
+      {
+        "name": "radius-xl",
+        "value": "16px",
+        "usage": "Large floating panels."
+      },
+      {
+        "name": "radius-2xl",
+        "value": "24px",
+        "usage": "Pop-up pages."
+      }
+    ]
+  },
+  "shadow": {
+    "tokens": [
+      {
+        "name": "shadow-menu",
+        "value": "0 2.77px 2.21px rgba(0, 0, 0, 0.02), 0 6.65px 5.32px rgba(0, 0, 0, 0.03), 0 12.52px 10.02px rgba(0, 0, 0, 0.04), 0 22.34px 17.87px rgba(0, 0, 0, 0.04), 0 41.78px 33.42px rgba(0, 0, 0, 0.05), 0 100px 80px rgba(0, 0, 0, 0.07)",
+        "usage": "Sprout Context Menu: dropdowns, popovers, floating cards."
+      }
+    ]
+  }
+}

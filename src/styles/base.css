@@ -1,0 +1,239 @@
+/* Bloom's hand-written CSS: fonts, utilities, motion and base rules. Values come from tokens.css. */
+
+/*
+ * A phone, not just a narrow window: a touch screen under 768px. A desktop
+ * window snapped to half the screen keeps the menu and the AI panel.
+ */
+@custom-variant phone (@media (pointer: coarse) and (max-width: 767px));
+
+/*
+ * Mikro, Improvin's typeface (the same files as naboo). It has a regular and
+ * a medium cut only, so the medium face also covers semibold and bold.
+ */
+@font-face {
+  font-family: 'Mikro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../assets/fonts/Mikro-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Mikro';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('../../assets/fonts/Mikro-Medium.woff2') format('woff2');
+}
+
+@theme {
+  /* Hover on the brand colour: brand-primary under a 25% black overlay, as
+     overlay-hover draws it, for text and outlines that cannot take an
+     overlay (text-brand-primary-hover). Never a token of its own: it follows
+     whichever company theme is on screen. */
+  --color-brand-primary-hover: color-mix(in srgb, var(--color-brand-primary) 75%, #000000);
+
+  /* Motion. Colours, type, spacing, radius and shadow are in tokens.css. */
+  /* The login photo drifting slowly, as a fly-over (a loop there and back). */
+  --animate-fly-over: fly-over 48s ease-in-out infinite alternate;
+  /* A button taking another's place (Done turning into Mark as done). */
+  --animate-pop-in: pop-in 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  /* A farmer's page opened from a task, as a pop-up over the tasks. */
+  /* Add new: a curtain coming down over the main body. */
+  --animate-curtain-down: curtain-down 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-open-page: open-page 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The menu's black/grey gradient, also behind the docked AI panel: the
+   page and card greys with a grey between them. */
+@utility panel-gradient {
+  background-image: linear-gradient(
+    165deg,
+    var(--background-color-background) 0%,
+    var(--background-color-foreground) 22%,
+    #262626 58%,
+    var(--background-color-foreground) 82%
+  );
+}
+
+/* The app fills the window, the side menu and the agent panel top to
+   bottom: no rubber-band scroll past the ends that would show a gap under
+   them. */
+html,
+body {
+  overscroll-behavior: none;
+}
+
+body {
+  @apply bg-background text-primary font-sans antialiased;
+  color-scheme: dark;
+}
+
+@layer base {
+  /* Tailwind's preflight gives buttons the arrow cursor; everything you can
+     click gets the hand. */
+  button:not(:disabled),
+  [role='button'],
+  [role='option'],
+  summary,
+  input[type='checkbox']:not(:disabled),
+  label:has(> input[type='checkbox']) {
+    cursor: pointer;
+  }
+
+  /* Keyboard focus is always visible: a brand ring on anything that does
+     not draw its own (components with focus-visible:ring-* replace it). */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Sprout Scrollbar: an 8px rounded track with a brand-primary thumb, on every
+ * scrolling area. The track is the foreground grey on the page; inside a
+ * card (the foreground grey), add `scrollbar-on-card` and it takes the page
+ * background instead, so it still shows.
+ */
+@layer base {
+  * {
+    --scrollbar-track: var(--background-color-foreground);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    border-radius: 9999px;
+    background-color: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    min-height: 32px;
+    min-width: 32px;
+    border-radius: 9999px;
+    background-color: var(--color-brand-primary);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /* Firefox has no ::-webkit-scrollbar: a thin brand scrollbar instead
+     (square ends). Chrome ignores the ::-webkit rules above once
+     scrollbar-color is set, so it is set only where they don't exist. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-brand-primary) var(--scrollbar-track);
+    }
+  }
+}
+
+@utility scrollbar-on-card {
+  --scrollbar-track: var(--background-color-background);
+
+  & * {
+    --scrollbar-track: var(--background-color-background);
+  }
+}
+
+/*
+ * Sprout darkens a filled surface on hover and press with a black overlay
+ * over its fill (surface/hover 25%, pressed 40%), so one rule works on every
+ * colour.
+ */
+@utility overlay-hover {
+  background-image: linear-gradient(
+    var(--background-color-hover),
+    var(--background-color-hover)
+  );
+}
+
+@utility overlay-pressed {
+  background-image: linear-gradient(
+    var(--background-color-pressed),
+    var(--background-color-pressed)
+  );
+}
+
+/* Sprout Context Menu: dropdown panels and popovers. */
+@utility menu-surface {
+  border: 1px solid var(--border-color-tertiary);
+  border-radius: var(--radius-lg);
+  background-color: var(--background-color-foreground);
+  box-shadow: var(--shadow-menu);
+}
+
+/* Section labels: CONTACT, CONTRACTS, TODAY'S PRICE … (Sprout: body small, medium, caps) */
+@utility label-caps {
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+@keyframes fly-over {
+  from {
+    transform: scale(1.08) translate3d(-1.5%, 1%, 0);
+  }
+  to {
+    transform: scale(1.18) translate3d(1.5%, -1.5%, 0);
+  }
+}
+
+@keyframes curtain-down {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes open-page {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* A task marked done (or reopened) glides to its new place: each card has
+   its own view-transition-name (see lib/motion.ts), the rest cross-fades. */
+::view-transition-group(*) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+/* Text fields: what is being typed is in the brand colour; once the user
+   moves on, the field's own colour (white) again. In the utilities layer,
+   so it outranks a field's text colour while focused. */
+@layer utilities {
+  input:not(
+      [type='checkbox'],
+      [type='radio'],
+      [type='range'],
+      [type='button'],
+      [type='submit']
+    ):focus,
+  textarea:focus {
+    color: var(--color-brand-primary);
+  }
+}
