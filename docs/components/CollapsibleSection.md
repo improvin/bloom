@@ -6,6 +6,11 @@ A titled group with its count that can be hidden and shown with a round chevron 
 
 Groups in a list, such as Today and Done in My tasks.
 
+## Folded and open
+
+- Folded, the content is vertically centred: the same gap above as below.
+- The visible content, the title, count and chevron, keeps exactly the same position folded and open. Only what is below the heading row appears or goes.
+
 ## Props
 
 - `title`, `count`.

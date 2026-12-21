@@ -120,6 +120,11 @@ Names of crops and other things are capitalised: "Malting barley", not
 - **Tags, sparingly.** Show a status tag only when something needs
   attention (Overdue) or to make clear nothing more is needed (Completed).
   The default state shows no status: a task that is simply open has no tag.
+- **Buttons hug their content.** Text never overflows a button. Only when
+  the page width forces it is the label shortened with "…".
+- **Folded sections.** Folded content is vertically centred: the same gap
+  above as below. The visible content, such as the label and the chevron,
+  keeps exactly the same position folded and expanded.
 - **Counts.** A count is "(N)" in the regular weight and the tertiary grey
   (`Count`). In an ActivityTag the number leads the label instead: "1 New".
 - **Tooltips.** Tooltips show on hover only, never on keyboard focus and

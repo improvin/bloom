@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Slot } from 'radix-ui';
-import type { ComponentProps } from 'react';
+import { Children, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../lib/utils';
 import { Tooltip } from './tooltip';
 
@@ -10,9 +10,13 @@ import { Tooltip } from './tooltip';
 // and press darken with Sprout's overlays; every style turns into a grey
 // outline when disabled. Keyboard focus looks like hover (Sprout has no
 // focus ring): no extra border round a focused or active button.
+//
+// A button hugs its content: its text never spills out of it. Only when the
+// page is too narrow for it does it shrink (never under its 100px minimum),
+// and its label is cut short with "…". Icon buttons never shrink.
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border border-transparent font-medium transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:border-grey-300 disabled:bg-transparent disabled:bg-none disabled:text-disabled [&_svg]:shrink-0',
+  'inline-flex max-w-full items-center justify-center gap-1 whitespace-nowrap rounded-full border border-transparent font-medium transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:border-grey-300 disabled:bg-transparent disabled:bg-none disabled:text-disabled [&_svg]:shrink-0',
   {
     variants: {
       variant: {
@@ -36,10 +40,10 @@ const buttonVariants = cva(
         default:
           'h-11 min-w-25 px-5 text-base has-[>svg:first-child]:pl-4 [&_svg]:size-6',
         sm: 'h-9 min-w-25 px-5 text-small font-normal has-[>svg:first-child]:pl-4 [&_svg]:size-4.5',
-        icon: 'size-11 [&_svg]:size-6',
+        icon: 'size-11 shrink-0 [&_svg]:size-6',
         /** The small icon button: 36px, an 18px icon (as every small
          * button). */
-        'icon-sm': 'size-9 [&_svg]:size-4.5',
+        'icon-sm': 'size-9 shrink-0 [&_svg]:size-4.5',
       },
       // A button hugs its content. Full width (a selector, a row-wide
       // action): icon and label sit at the left, and a trailing icon such
@@ -55,8 +59,37 @@ const buttonVariants = cva(
   },
 );
 
+/** The label's text in one span that is cut short with "…" when the button
+ * has to shrink (text next to text, such as "Barley · Feed" written in
+ * parts, stays one label); icons and other elements stay as they are. */
+function truncateText(children: ReactNode) {
+  const out: ReactNode[] = [];
+  let text: (string | number)[] = [];
+  const flush = () => {
+    if (text.length > 0) {
+      out.push(
+        <span key={`text-${out.length}`} className="min-w-0 truncate">
+          {text.join('')}
+        </span>,
+      );
+      text = [];
+    }
+  };
+  Children.toArray(children).forEach(child => {
+    if (typeof child === 'string' || typeof child === 'number') {
+      text.push(child);
+    } else {
+      flush();
+      out.push(child);
+    }
+  });
+  flush();
+  return out;
+}
+
 export function Button({
   className,
+  children,
   variant,
   size,
   width,
@@ -76,7 +109,9 @@ export function Button({
       data-slot="button"
       className={cn(buttonVariants({ variant, size, width, className }))}
       {...props}
-    />
+    >
+      {asChild ? children : truncateText(children)}
+    </Comp>
   );
   const label =
     tooltip ??

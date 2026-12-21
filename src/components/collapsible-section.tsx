@@ -10,6 +10,11 @@ import { useT } from '../lib/text';
 // Anything else for the heading (e.g. Show full history) goes left of the
 // chevron, while the section is open: an outlined small Button, as tall
 // as the chevron button (36px).
+//
+// Folded or open, the heading row is the same fixed 36px row, never wrapping,
+// so the title and the chevron keep exactly the same position in both states;
+// folded, only that row shows, so a card's padding puts the same gap above
+// and below it (vertically centred).
 
 export function CollapsibleSection({
   title,
@@ -40,10 +45,10 @@ export function CollapsibleSection({
       aria-label={title}
       className={cn('flex flex-col gap-3', className)}
     >
-      <div className="flex min-h-9 flex-wrap items-center justify-between gap-2">
+      <div className="flex h-9 items-center justify-between gap-2">
         <h2
           className={cn(
-            'flex items-center gap-2 text-base leading-6 text-brand-primary',
+            'flex min-w-0 items-center gap-2 truncate text-base leading-6 text-brand-primary',
             headingClassName,
           )}
         >
@@ -56,7 +61,7 @@ export function CollapsibleSection({
             </span>
           )}
         </h2>
-        <div className="ml-auto flex items-center gap-inline">
+        <div className="ml-auto flex shrink-0 items-center gap-inline">
           {open && action}
           {/* The small outlined icon button (36px), as tall as an outlined
               small action beside it. */}

@@ -237,3 +237,18 @@ body {
     color: var(--color-brand-primary);
   }
 }
+
+/*
+ * Typing in a field: the text being typed is brand-primary, white again once
+ * the field is left; an empty field's guiding text is tertiary grey. Outside
+ * any layer on purpose, so it wins over a text colour utility on the field.
+ */
+input:not([type='checkbox'], [type='radio'], [type='range'], [type='button'], [type='submit'], [type='file'], [type='color']):focus,
+textarea:focus {
+  color: var(--color-brand-primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-color-tertiary);
+}

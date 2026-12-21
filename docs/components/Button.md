@@ -21,7 +21,8 @@ A pill button in six styles and three sizes, after Sprout's Button.
 
 ## Rules
 
-- A button hugs its content. Use `width="full"` only where the button fills a row, such as a selector.
+- A button hugs its content. Its text never overflows the button. Only when the page width forces it does the button shrink (down to its 100px minimum), and then its label is shortened with "…". Icon buttons never shrink, and a scrolling row (`ScrollRow`) never squeezes its buttons.
+- Use `width="full"` only where the button fills a row, such as a selector.
 - A full-width button left-aligns its icon and label, and right-aligns a trailing icon (the chevron on a selector).
 - Minimum button width is 100px (`default` and `sm`). Icon buttons stay square, and `link` and filter chips have no minimum.
 - In a row of two, the secondary action sits at the left edge and the main action at the right edge (`justify-between`).

@@ -97,7 +97,8 @@ export function ScrollRow({
         role={ariaLabel ? 'group' : undefined}
         aria-label={ariaLabel}
         className={cn(
-          'flex items-center gap-inline overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+          // A scrolling row never squeezes its items: each keeps its width.
+          'flex items-center gap-inline overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:shrink-0',
           rowClassName,
         )}
       >
