@@ -9,7 +9,8 @@ import { useT } from '../lib/text';
 // Reach-outs and the farmer's Tasks tab. Open unless `defaultOpen` is false.
 // Anything else for the heading (e.g. Show full history) goes left of the
 // chevron, while the section is open: an outlined small Button, as tall
-// as the chevron button (36px).
+// as the chevron button (36px), with an icon and `collapse`, so it turns into
+// an icon button where the section is narrow.
 //
 // Folded or open, the heading row is the same fixed 36px row, never wrapping,
 // so the title and the chevron keep exactly the same position in both states;
@@ -43,7 +44,9 @@ export function CollapsibleSection({
   return (
     <section
       aria-label={title}
-      className={cn('flex flex-col gap-3', className)}
+      // A container, so an action with `collapse` turns into an icon
+      // button where the section is narrow.
+      className={cn('@container flex flex-col gap-3', className)}
     >
       <div className="flex h-9 items-center justify-between gap-2">
         <h2

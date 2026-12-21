@@ -1,5 +1,5 @@
 import { Tooltip as TooltipPrimitive } from 'radix-ui';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 // Sprout's plain Tooltip: a short line of white 13px text in a dark pill
 // (surface/background) outlined in tertiary grey, 8px from what it explains
@@ -13,16 +13,24 @@ export const TOOLTIP_CONTENT =
 export function Tooltip({
   label,
   side = 'top',
+  when,
   children,
 }: {
   label: string;
   side?: 'top' | 'right' | 'bottom' | 'left';
+  /** Asked on each hover: show the tooltip only when it returns true (a
+   * collapsing button shows its label only while it is an icon). */
+  when?: () => boolean;
   /** The element it explains (one, which takes a ref). */
   children: ReactNode;
 }) {
+  const [open, setOpen] = useState(false);
   return (
     <TooltipPrimitive.Provider delayDuration={300}>
-      <TooltipPrimitive.Root>
+      <TooltipPrimitive.Root
+        open={open}
+        onOpenChange={next => setOpen(next && (when ? when() : true))}
+      >
         {/* Hover only: never on focus, so a dialog that focuses its close
             button on opening does not show "Close" by itself. */}
         <TooltipPrimitive.Trigger

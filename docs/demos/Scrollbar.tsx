@@ -1,6 +1,6 @@
 import { Demo, Variant, type DemoMeta } from './_kit';
 
-export const meta: DemoMeta = { group: 'Containers', height: 360, subtitle: 'Brand thumb on a rounded 8px track, on every scrolling area' };
+export const meta: DemoMeta = { group: 'Containers', height: 360, subtitle: 'Tertiary thumb on an 8px grey-gradient track' };
 
 const ROWS = Array.from({ length: 14 }, (_, index) => `Koski Farm field ${index + 1}`);
 
@@ -25,7 +25,7 @@ export default function ScrollbarDemo() {
       </Variant>
       <Variant label="sideways">
         <div className="w-full max-w-md overflow-x-auto pb-2">
-          <p className="w-[900px] text-base">A long row that scrolls sideways, with the same brand thumb under it.</p>
+          <p className="w-[900px] text-base">A long row that scrolls sideways, with the same scrollbar under it.</p>
         </div>
       </Variant>
     </Demo>

@@ -14,7 +14,7 @@ Groups in a list, such as Today and Done in My tasks.
 ## Props
 
 - `title`, `count`.
-- `action`: left of the chevron while open, such as Add task: an outlined small Button (`variant="outline" size="sm"`), 36px tall like the chevron button.
+- `action`: left of the chevron while open, such as Add task: an outlined small Button (`variant="outline" size="sm"`), 36px tall like the chevron button. Give it an icon and `collapse`: where the section is under 24rem wide it turns into an icon button, so the heading row never spills out of its card.
 - `onCard`: kept for callers; the count badge no longer changes on a card.
 - `defaultOpen`, `headingClassName`, `className`.
 

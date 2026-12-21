@@ -90,10 +90,13 @@ body {
 }
 
 /*
- * Sprout Scrollbar: an 8px rounded track with a brand-primary thumb, on every
- * scrolling area. The track is the foreground grey on the page; inside a
- * card (the foreground grey), add `scrollbar-on-card` and it takes the page
- * background instead, so it still shows.
+ * Scrollbar: an 8px rounded track on every scrolling area, with no outlines
+ * and a 4px gap on every edge (a 16px gutter: a transparent 4px border on
+ * the track and thumb, plus 4px margins at the track's ends).
+ * The track is a grey gradient along its length, from grey-300 to the track
+ * colour; the thumb is tertiary. The track colour is the foreground grey on
+ * the page; inside a card (the foreground grey), add `scrollbar-on-card` and
+ * it takes the page background instead, so the gradient still shows.
  */
 @layer base {
   * {
@@ -101,33 +104,55 @@ body {
   }
 
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 16px;
+    height: 16px;
   }
 
   ::-webkit-scrollbar-track {
+    margin: 4px;
+    border: 4px solid transparent;
     border-radius: 9999px;
+    background-clip: padding-box;
     background-color: var(--scrollbar-track);
   }
 
+  ::-webkit-scrollbar-track:vertical {
+    background-image: linear-gradient(
+      to bottom,
+      var(--color-grey-300),
+      var(--scrollbar-track)
+    );
+  }
+
+  ::-webkit-scrollbar-track:horizontal {
+    background-image: linear-gradient(
+      to right,
+      var(--color-grey-300),
+      var(--scrollbar-track)
+    );
+  }
+
   ::-webkit-scrollbar-thumb {
-    min-height: 32px;
-    min-width: 32px;
+    min-height: 40px;
+    min-width: 40px;
+    border: 4px solid transparent;
     border-radius: 9999px;
-    background-color: var(--color-brand-primary);
+    background-clip: padding-box;
+    background-color: var(--text-color-tertiary);
   }
 
   ::-webkit-scrollbar-corner {
     background: transparent;
   }
 
-  /* Firefox has no ::-webkit-scrollbar: a thin brand scrollbar instead
-     (square ends). Chrome ignores the ::-webkit rules above once
-     scrollbar-color is set, so it is set only where they don't exist. */
+  /* Firefox has no ::-webkit-scrollbar and can't draw a gradient: a thin
+     tertiary scrollbar on the plain track instead (square ends). Chrome
+     ignores the ::-webkit rules above once scrollbar-color is set, so it
+     is set only where they don't exist. */
   @supports not selector(::-webkit-scrollbar) {
     * {
       scrollbar-width: thin;
-      scrollbar-color: var(--color-brand-primary) var(--scrollbar-track);
+      scrollbar-color: var(--text-color-tertiary) var(--scrollbar-track);
     }
   }
 }

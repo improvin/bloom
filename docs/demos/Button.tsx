@@ -1,8 +1,8 @@
 import { Button } from '../../src/components/button';
-import { ChevronDownIcon, EditIcon, FarmerIcon, MoreIcon, PlusIcon } from '../../src/icons/sprout';
+import { ArrowForwardIcon, ChevronDownIcon, ChevronUpIcon, EditIcon, FarmerIcon, MoreIcon, PlusIcon } from '../../src/icons/sprout';
 import { Demo, Variant, type DemoMeta } from './_kit';
 
-export const meta: DemoMeta = { group: 'Actions', height: 640, subtitle: 'Pill buttons: primary, outline, tertiary, ghost, link, destructive' };
+export const meta: DemoMeta = { group: 'Actions', height: 820, subtitle: 'Pill buttons: primary, outline, tertiary, ghost, link, destructive' };
 
 const VARIANTS = ['default', 'outline', 'tertiary', 'ghost', 'link', 'destructive'] as const;
 
@@ -37,6 +37,19 @@ export default function ButtonDemo() {
             <ChevronDownIcon aria-hidden />
           </Button>
         </div>
+      </Variant>
+      <Variant label="collapse: a wide card · a narrow card (icon only, label on hover)">
+        {[448, 300].map(width => (
+          <div key={width} style={{ width }} className="@container flex items-center gap-4 rounded-lg bg-foreground px-5 py-4">
+            <p className="min-w-0 flex-1 truncate text-base">M. Näyte</p>
+            <Button size="sm" collapse>
+              <ArrowForwardIcon aria-hidden /> Open detailed view
+            </Button>
+            <Button size="icon-sm" variant="outline" aria-label="Hide">
+              <ChevronUpIcon aria-hidden />
+            </Button>
+          </div>
+        ))}
       </Variant>
       <Variant label="Secondary left, main action right">
         <div className="flex w-full max-w-md justify-between">

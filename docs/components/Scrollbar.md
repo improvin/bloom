@@ -1,6 +1,6 @@
 # Scrollbar
 
-Sprout's scrollbar, on every scrolling area of the app: an 8px rounded track with a brand-primary thumb (at least 32px long). It comes from Bloom's base styles, so there is nothing to import.
+The scrollbar on every scrolling area of the app: an 8px rounded track with a grey gradient along its length, and a tertiary thumb (at least 32px long). Neither has an outline. A 4px gap surrounds the scrollbar on every edge, so it takes a 16px gutter. It comes from Bloom's base styles, so there is nothing to import.
 
 ## When to use
 
@@ -12,4 +12,4 @@ None. On a card (the foreground grey), add the `scrollbar-on-card` class to the 
 
 ## Rules
 
-The thumb is always brand-primary. The track is the foreground grey on the page and the page background on a card. Firefox shows a thin brand scrollbar with square ends.
+The thumb is always tertiary. The track's gradient runs from grey-300 to the foreground grey on the page, and to the page background on a card. No outlines. Firefox can't draw gradients: it shows a thin tertiary scrollbar with square ends.

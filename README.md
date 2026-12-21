@@ -122,6 +122,9 @@ Names of crops and other things are capitalised: "Malting barley", not
   The default state shows no status: a task that is simply open has no tag.
 - **Buttons hug their content.** Text never overflows a button. Only when
   the page width forces it is the label shortened with "…".
+- **Cards hug their content.** Nothing spills out of a card. Where a card
+  is too narrow for all its buttons, they turn into icon buttons (Button's
+  `collapse`), with the label as a tooltip on hover.
 - **Folded sections.** Folded content is vertically centred: the same gap
   above as below. The visible content, such as the label and the chevron,
   keeps exactly the same position folded and expanded.

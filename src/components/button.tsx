@@ -1,6 +1,12 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Slot } from 'radix-ui';
-import { Children, type ComponentProps, type ReactNode } from 'react';
+import {
+  Children,
+  isValidElement,
+  useRef,
+  type ComponentProps,
+  type ReactNode,
+} from 'react';
 import { cn } from '../lib/utils';
 import { Tooltip } from './tooltip';
 
@@ -14,6 +20,10 @@ import { Tooltip } from './tooltip';
 // A button hugs its content: its text never spills out of it. Only when the
 // page is too narrow for it does it shrink (never under its 100px minimum),
 // and its label is cut short with "…". Icon buttons never shrink.
+//
+// `collapse`: where its card is too narrow for every button (a container
+// under 24rem, the nearest `@container`), the button turns into an icon
+// button of its size, and its label shows as a tooltip on hover.
 
 const buttonVariants = cva(
   'inline-flex max-w-full items-center justify-center gap-1 whitespace-nowrap rounded-full border border-transparent font-medium transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:border-grey-300 disabled:bg-transparent disabled:bg-none disabled:text-disabled [&_svg]:shrink-0',
@@ -52,10 +62,32 @@ const buttonVariants = cva(
         hug: '',
         full: 'w-full justify-start [&>svg:last-child:not(:first-child)]:ml-auto',
       },
+      collapse: { true: 'shrink-0', false: '' },
     },
     // A link is text in a sentence: no minimum width.
-    compoundVariants: [{ variant: 'link', className: 'min-w-0' }],
-    defaultVariants: { variant: 'default', size: 'default', width: 'hug' },
+    compoundVariants: [
+      { variant: 'link', className: 'min-w-0' },
+      // Collapsed (a container under 24rem): square, icon only. The label
+      // stays in the button (font size 0) for screen readers.
+      {
+        collapse: true,
+        size: 'sm',
+        className:
+          '@max-[24rem]:size-9 @max-[24rem]:min-w-0 @max-[24rem]:gap-0 @max-[24rem]:px-0! @max-[24rem]:text-[0px]',
+      },
+      {
+        collapse: true,
+        size: 'default',
+        className:
+          '@max-[24rem]:size-11 @max-[24rem]:min-w-0 @max-[24rem]:gap-0 @max-[24rem]:px-0! @max-[24rem]:text-[0px]',
+      },
+    ],
+    defaultVariants: {
+      variant: 'default',
+      size: 'default',
+      width: 'hug',
+      collapse: false,
+    },
   },
 );
 
@@ -87,12 +119,27 @@ function truncateText(children: ReactNode) {
   return out;
 }
 
+/** The text in a button's children (through an `asChild` link). */
+function textOf(node: ReactNode): string {
+  return Children.toArray(node)
+    .map(child =>
+      typeof child === 'string' || typeof child === 'number'
+        ? String(child)
+        : isValidElement<{ children?: ReactNode }>(child)
+          ? textOf(child.props.children)
+          : '',
+    )
+    .join('')
+    .trim();
+}
+
 export function Button({
   className,
   children,
   variant,
   size,
   width,
+  collapse,
   asChild = false,
   tooltip,
   ...props
@@ -104,15 +151,32 @@ export function Button({
     tooltip?: string | false;
   }) {
   const Comp = asChild ? Slot.Root : 'button';
+  const ref = useRef<HTMLButtonElement>(null);
   const button = (
     <Comp
+      ref={ref}
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, width, className }))}
+      className={cn(
+        buttonVariants({ variant, size, width, collapse, className }),
+      )}
       {...props}
     >
       {asChild ? children : truncateText(children)}
     </Comp>
   );
+  if (collapse && tooltip !== false) {
+    // The label as a tooltip, only while the button is an icon.
+    return (
+      <Tooltip
+        label={tooltip || textOf(children)}
+        when={() =>
+          !!ref.current && getComputedStyle(ref.current).fontSize === '0px'
+        }
+      >
+        {button}
+      </Tooltip>
+    );
+  }
   const label =
     tooltip ??
     ((size === 'icon' || size === 'icon-sm') &&
