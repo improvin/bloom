@@ -98,7 +98,9 @@ export function ScrollRow({
         aria-label={ariaLabel}
         className={cn(
           // A scrolling row never squeezes its items: each keeps its width.
-          'flex items-center gap-inline overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:shrink-0',
+          // Relative, so what is placed inside it (screen-reader labels)
+          // is clipped by it too, not left to widen the page.
+          'relative flex items-center gap-inline overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:shrink-0',
           rowClassName,
         )}
       >

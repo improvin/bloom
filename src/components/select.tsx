@@ -73,8 +73,9 @@ export function Select({
                 variant === 'quiet'
                   ? SELECTOR_BUTTON.quiet
                   : SELECTOR_BUTTON.dark,
-                // Fill width, as every Select: its container sets the width.
-                'w-full',
+                // The selector hugs its value (SELECTOR_BUTTON); the quiet one
+                // fills its container, as every other Select.
+                variant === 'quiet' && 'w-full',
                 className,
               )
             : cn(

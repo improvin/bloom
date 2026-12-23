@@ -16,7 +16,8 @@ import { Tooltip } from './tooltip';
 // its header (it then hugs it, even in a grid row). 24px padding all round.
 // An action (e.g. a toggle) sits before the chevron; where the card is too
 // narrow for it beside the title, it moves down to a line of its own rather
-// than wrapping the title.
+// than wrapping the title. A collapsing button (Button `collapse`) stays
+// beside the title instead, as an icon button with its label in a tooltip.
 
 export function SectionCard({
   title,
@@ -29,7 +30,9 @@ export function SectionCard({
   bodyClassName,
   action,
   defaultOpen = true,
+  open: openProp,
   onOpenChange,
+  actionWhenClosed = false,
   children,
 }: {
   title: string;
@@ -50,18 +53,24 @@ export function SectionCard({
   action?: ReactNode;
   /** Folded at first when false, e.g. a list loaded only when opened. */
   defaultOpen?: boolean;
+  /** Open or folded, set from outside (with onOpenChange); without it the
+   * card keeps its own state. */
+  open?: boolean;
   /** Told each time the card is opened or folded. */
   onOpenChange?: (open: boolean) => void;
+  /** The action stays in its place while the card is folded too. */
+  actionWhenClosed?: boolean;
   children: ReactNode;
 }) {
   const t = useT();
-  const [open, setOpen] = useState(defaultOpen);
+  const [ownOpen, setOwnOpen] = useState(defaultOpen);
+  const open = openProp ?? ownOpen;
   const bodyId = useId();
   const heading = (
     <h3
       tabIndex={titleTooltip ? 0 : undefined}
       className={cn(
-        'flex items-center rounded-sm focus-visible:ring-1 focus-visible:ring-brand-primary focus-visible:outline-none text-base leading-6 whitespace-nowrap text-brand-primary',
+        'flex min-w-0 items-center rounded-sm focus-visible:ring-1 focus-visible:ring-brand-primary focus-visible:outline-none text-base leading-6 whitespace-nowrap text-brand-primary',
         small ? 'gap-2' : 'gap-3',
       )}
     >
@@ -69,7 +78,7 @@ export function SectionCard({
         aria-hidden
         className={cn('shrink-0', small ? 'size-5' : 'size-6')}
       />
-      {title}
+      <span className="truncate">{title}</span>
       {titleNote && <span className="text-tertiary">{titleNote}</span>}
     </h3>
   );
@@ -84,17 +93,22 @@ export function SectionCard({
         !open && cn('h-fit', closedClassName),
       )}
     >
-      <div className="flex flex-wrap items-center gap-3">
+      {/* With a collapsing button the header stays one line: the title is
+          cut short with "…" only if even the icon button doesn't fit. */}
+      <div className="flex flex-wrap items-center gap-3 has-[>div>[data-collapse]]:flex-nowrap">
         {/* With a tooltip, it says more on hover or focus. */}
-        <div className="mr-auto flex">
+        <div className="mr-auto flex min-w-0">
           {titleTooltip ? (
             <Tooltip label={titleTooltip}>{heading}</Tooltip>
           ) : (
             heading
           )}
         </div>
-        {open && action && (
-          <div className="order-last flex w-full @sm:order-none @sm:w-auto">
+        {(open || actionWhenClosed) && action && (
+          // On the header's line it adds no height (a 36px button beside the
+          // 32px chevron): the icon, title and chevron stay put, open or
+          // folded.
+          <div className="order-last flex w-full @sm:order-none @sm:-my-0.5 @sm:w-auto has-[>[data-collapse]]:order-none! has-[>[data-collapse]]:-my-0.5 has-[>[data-collapse]]:w-auto!">
             {action}
           </div>
         )}
@@ -105,7 +119,7 @@ export function SectionCard({
             aria-controls={bodyId}
             aria-label={`${open ? t('common.hide') : t('common.show')} ${title}`}
             onClick={() => {
-              setOpen(!open);
+              setOwnOpen(!open);
               onOpenChange?.(!open);
             }}
             className="flex size-8 shrink-0 items-center justify-center rounded-full text-brand-primary hover:bg-brand-primary/10 focus-visible:ring-1 focus-visible:ring-brand-primary focus-visible:outline-none"

@@ -1,5 +1,5 @@
 import { Tooltip as TooltipPrimitive } from 'radix-ui';
-import type { ReactNode } from 'react';
+import { type ReactNode, useRef, useState } from 'react';
 import { Tag } from './tag';
 import { cn } from '../lib/utils';
 import { DROPDOWN_SURFACE } from './dropdown';
@@ -9,7 +9,8 @@ import { DROPDOWN_SURFACE } from './dropdown';
 // the item's icon, which stays exactly where it was (default, hover and
 // clicked), and runs on to the item's name, as wide as the name. The page
 // shown has a darker row, its icon and name in the brand colour; a disabled
-// item is grey, with why under its name. Not a tooltip pill: these are the
+// item is grey, with why under its name. One click opens the page: on the
+// item's icon, or anywhere on the flyout (it clicks the item). Not a tooltip pill: these are the
 // menu's own items, so they look like a menu.
 
 /** A menu item's hover area, 44px square; the flyout is as tall. */
@@ -70,11 +71,15 @@ export function MenuFlyout({
     : current
       ? 'text-brand-primary'
       : 'text-primary';
+  // The item, typed as Radix types the trigger; it may be a link.
+  const trigger = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
   return (
     <TooltipPrimitive.Provider delayDuration={150}>
-      <TooltipPrimitive.Root>
+      <TooltipPrimitive.Root open={open} onOpenChange={setOpen}>
         {/* Hover only, never on focus (as the plain Tooltip). */}
         <TooltipPrimitive.Trigger
+          ref={trigger}
           asChild
           onFocus={event => event.preventDefault()}
         >
@@ -82,15 +87,24 @@ export function MenuFlyout({
         </TooltipPrimitive.Trigger>
         <TooltipPrimitive.Portal>
           {/* Over the item, from its left edge, top-aligned so the icon
-              does not move; clicks pass through to the item below. */}
+              does not move. A click on it is a click on the item (one
+              click opens the page); a disabled item's does nothing. */}
           <TooltipPrimitive.Content
             side="right"
             align="start"
             sideOffset={-ITEM_SIZE}
             avoidCollisions={false}
+            onClick={() => {
+              if (disabled) {
+                return;
+              }
+              setOpen(false);
+              trigger.current?.click();
+            }}
             className={cn(
               DROPDOWN_SURFACE,
-              'pointer-events-none w-max overflow-hidden p-0',
+              'w-max overflow-hidden p-0',
+              disabled ? 'cursor-not-allowed' : 'cursor-pointer',
             )}
           >
             <span

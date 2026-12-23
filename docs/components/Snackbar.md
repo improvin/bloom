@@ -12,4 +12,4 @@ Wrap the app in `SnackbarProvider`, then call `useSnackbar()({ title, caption?, 
 
 ## Rules
 
-The card hugs its content, up to 500px, 16px in on every side. The icon (24px) is the title's dark colour, on the first line with the title (16px medium); a plain X (24px, no outline) sits at the right of that line, at least 60px from the title. The caption (16px) is under them, links underlined. An action is a tertiary button (dark fill, brand text) under the caption.
+The card hugs its content, up to 500px, 16px in on every side. The icon (24px) is the title's dark colour, on the first line with the title (16px medium); a plain X (24px, no outline) sits at the right of that line, at least 60px from the title. The caption (16px) is under them, links underlined. An action is a tertiary button (dark fill, brand text) under the caption. Without an action it is just the icon, title, caption and X (the version without a button): use it when there is nothing to acknowledge.

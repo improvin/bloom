@@ -6,7 +6,7 @@ import { useT } from '../lib/text';
 
 // Sprout's Dialog: a box in the background grey (outlined faintly) over a
 // dimmed page, centred, 640px at most and the screen less 16px a side on a
-// phone. At the top an icon and the title (white), the close cross as an
+// phone, 32px inside on every edge (24px on a phone). At the top an icon and the title (white), the close cross as an
 // outline icon button on the right; then the content, whose actions follow
 // Sprout: secondary left and primary right, or stacked full width (primary
 // on top) on a phone.
@@ -31,7 +31,7 @@ export function Dialog({
         <DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-black/60" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
-          className="@container fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-32px)] w-[calc(100vw-32px)] max-w-160 -translate-x-1/2 -translate-y-1/2 flex-col gap-section overflow-y-auto rounded-lg border border-white/20 bg-background p-6 text-primary shadow-lg focus-visible:outline-none sm:p-10"
+          className="@container fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-32px)] w-[calc(100vw-32px)] max-w-160 -translate-x-1/2 -translate-y-1/2 flex-col gap-section overflow-y-auto rounded-lg border border-white/20 bg-background p-6 text-primary shadow-lg focus-visible:outline-none sm:p-8"
         >
           <div className="flex items-center gap-3">
             {Icon && <Icon aria-hidden className="size-6 shrink-0" />}

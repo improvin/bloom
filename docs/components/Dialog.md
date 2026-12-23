@@ -15,5 +15,6 @@ A decision that must be made before going on, such as confirming Not recorded. P
 ## Rules
 
 - 640px wide at most; the screen less 16px a side on a phone.
+- 32px inner padding on every edge (24px on a phone).
 - Actions: secondary at the left edge, main at the right edge. On a phone they stack full width with the main action on top.
 - The dialog focuses its close button when it opens.

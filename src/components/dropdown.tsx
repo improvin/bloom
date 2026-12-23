@@ -12,12 +12,14 @@ import { cn } from '../lib/utils';
 // (comboboxes) take DropdownList and DropdownOption. Build new dropdowns
 // from them, never with their own styling or width.
 
-/** The selector button (My farmers' All municipalities and All crops):
- * a 44px pill, 224px wide, a brand-primary chevron at its right. `filled`, brand-primary
- * with dark text; `dark`, the card grey with white text and a brand-primary
- * outline while hovered or open. */
+/** The selector button (My farmers' All municipalities and All crops), a
+ * filter: a 44px pill that hugs its label, at least 40px between the label
+ * and the brand-primary chevron at its right; a label too long for the
+ * room is cut with "…". `filled`, brand-primary with dark text; `dark`, the
+ * card grey with white text and a brand-primary outline while hovered or
+ * open. */
 export const SELECTOR_BUTTON = {
-  base: 'inline-flex h-11 w-56 shrink-0 items-center justify-between gap-3 rounded-full border pr-4 pl-5 text-base whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-primary',
+  base: 'inline-flex h-11 max-w-full shrink-0 items-center justify-between gap-10 rounded-full border pr-4 pl-5 text-base whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-primary',
   filled:
     'border-brand-primary bg-brand-primary text-secondary hover:overlay-hover data-[state=open]:overlay-pressed',
   dark: 'border-transparent bg-foreground/85 backdrop-blur-xl text-primary hover:border-brand-primary data-[state=open]:border-brand-primary',

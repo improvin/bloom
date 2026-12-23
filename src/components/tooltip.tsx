@@ -16,7 +16,9 @@ export function Tooltip({
   when,
   children,
 }: {
-  label: string;
+  /** Its text; a function is asked each time it opens (a collapsing
+   * button's label while it is an icon, else what it does). */
+  label: string | (() => string);
   side?: 'top' | 'right' | 'bottom' | 'left';
   /** Asked on each hover: show the tooltip only when it returns true (a
    * collapsing button shows its label only while it is an icon). */
@@ -45,7 +47,7 @@ export function Tooltip({
             sideOffset={8}
             className={TOOLTIP_CONTENT}
           >
-            {label}
+            {typeof label === 'function' ? label() : label}
           </TooltipPrimitive.Content>
         </TooltipPrimitive.Portal>
       </TooltipPrimitive.Root>

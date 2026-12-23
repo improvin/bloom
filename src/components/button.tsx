@@ -23,7 +23,9 @@ import { Tooltip } from './tooltip';
 //
 // `collapse`: where its card is too narrow for every button (a container
 // under 24rem, the nearest `@container`), the button turns into an icon
-// button of its size, and its label shows as a tooltip on hover.
+// button of its size, and its label shows as a tooltip on hover (instead of
+// the button being pushed down to a line of its own). A `tooltip` given as
+// well shows while it is full size.
 
 const buttonVariants = cva(
   'inline-flex max-w-full items-center justify-center gap-1 whitespace-nowrap rounded-full border border-transparent font-medium transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:border-grey-300 disabled:bg-transparent disabled:bg-none disabled:text-disabled [&_svg]:shrink-0',
@@ -156,6 +158,7 @@ export function Button({
     <Comp
       ref={ref}
       data-slot="button"
+      data-collapse={collapse || undefined}
       className={cn(
         buttonVariants({ variant, size, width, collapse, className }),
       )}
@@ -165,13 +168,14 @@ export function Button({
     </Comp>
   );
   if (collapse && tooltip !== false) {
-    // The label as a tooltip, only while the button is an icon.
+    // The label as a tooltip while the button is an icon; else the
+    // tooltip given, if any.
+    const collapsed = () =>
+      !!ref.current && getComputedStyle(ref.current).fontSize === '0px';
     return (
       <Tooltip
-        label={tooltip || textOf(children)}
-        when={() =>
-          !!ref.current && getComputedStyle(ref.current).fontSize === '0px'
-        }
+        label={() => (collapsed() || !tooltip ? textOf(children) : tooltip)}
+        when={() => collapsed() || !!tooltip}
       >
         {button}
       </Tooltip>

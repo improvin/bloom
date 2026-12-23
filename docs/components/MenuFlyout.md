@@ -19,3 +19,5 @@ The collapsed side menu's labels: hovering an icon opens its name, to its right,
 It looks like a menu, not a tooltip pill, because these are the menu's own items.
 
 The flyout is joined to the item: its glass wraps the item's icon, which stays in the same place in default, hover and clicked, and runs on to the name. It is 44px tall, as the item, and as wide as its name: 4px between the icon and the name, 16px after the name. The page shown has a darker row with its icon and name in brand-primary. A disabled item's icon and name are grey, and its flyout says why under its name.
+
+One click opens the page: on the item's icon, or anywhere on the flyout, which clicks the item. A disabled item's flyout does nothing.

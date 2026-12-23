@@ -14,9 +14,9 @@ import { useT } from '../lib/text';
 const OUTLINED =
   'border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-secondary hover:overlay-hover focus-visible:bg-brand-primary focus-visible:text-secondary disabled:border-grey-300 disabled:text-disabled';
 
-/** An outlined round step, 36px like the small buttons beside it. */
+/** An outlined round step, 28px (every pagination button is 28px). */
 const ROUND_STEP = cn(
-  'inline-flex size-9 shrink-0 items-center justify-center rounded-full focus-visible:outline-none disabled:pointer-events-none [&_svg]:size-4.5',
+  'inline-flex size-7 shrink-0 items-center justify-center rounded-full focus-visible:outline-none disabled:pointer-events-none [&_svg]:size-4',
   OUTLINED,
 );
 
@@ -52,7 +52,11 @@ export function Pagination({
     return (
       <nav
         aria-label={t('common.pagination')}
-        className={cn('flex shrink-0 items-center gap-4', className)}
+        className={cn(
+          // Bottom right on desktop, as every page bar.
+          'flex shrink-0 items-center gap-4 lg:justify-end',
+          className,
+        )}
       >
         {/* As wide as the widest page ("Page 12 of 12"), so the buttons
             never move. */}
@@ -99,7 +103,11 @@ export function Pagination({
   return (
     <nav
       aria-label={t('common.pagination')}
-      className={cn('flex items-center gap-3', className)}
+      className={cn(
+        // Bottom right on desktop, as every page bar.
+        'flex items-center gap-3 lg:justify-end',
+        className,
+      )}
     >
       <Tooltip label={t('common.previous')}>
         <button
@@ -139,16 +147,18 @@ export function pageWindow(page: number, pageCount: number): number[] {
   return Array.from({ length: count }, (_, index) => start + index);
 }
 
-/** A page step: brand text, a dark fill on hover; the current page
- * outlined in the brand colour. */
+/** A page step, 28px round as ‹ and ›:
+ * brand text, a dark fill on hover; the current page in the tertiary
+ * button style (the foreground grey, brand text). */
 const PAGE_STEP =
-  'inline-flex h-9 min-w-9 shrink-0 items-center justify-center gap-1 rounded-full px-3 text-base font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-primary disabled:pointer-events-none [&_svg]:size-5';
+  'inline-flex size-7 shrink-0 items-center justify-center gap-1 rounded-full px-0 text-sm font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-primary disabled:pointer-events-none [&_svg]:size-5';
 
 /**
  * The page bar at the bottom of a long list (My farmers): fixed to the
- * bottom of the page over a shadow that fades the list out under it,
- * centred: an outlined ‹ icon button, three page numbers (the current one filled in the
- * background colour, outlined and numbered in the brand colour), an outlined › icon button.
+ * bottom of the page over a shadow that fades the list out under it, in
+ * the bottom right corner on desktop (40px from the right edge), centred
+ * on a phone: an outlined ‹ icon button, three page numbers (the current one in the tertiary
+ * button style: the foreground grey, numbered in the brand colour), an outlined › icon button.
  */
 export function PagerBar({
   page,
@@ -175,13 +185,13 @@ export function PagerBar({
       className={cn(
         // The shadow: the page's background fading in from above, so the
         // list goes dark under the bar.
-        'pointer-events-none sticky bottom-0 z-30 mt-auto bg-linear-to-b from-transparent via-background via-40% to-background pt-12 pb-6',
+        'pointer-events-none sticky bottom-0 z-30 mt-auto bg-linear-to-b from-transparent via-background via-40% to-background px-10 pt-12 pb-6',
         className,
       )}
     >
       <nav
         aria-label={t('common.pagination')}
-        className="pointer-events-auto flex flex-wrap items-center justify-center gap-x-cards gap-y-3"
+        className="pointer-events-auto flex flex-wrap items-center justify-center gap-x-cards gap-y-3 lg:justify-end"
       >
         <span
           className="sr-only"
@@ -211,7 +221,8 @@ export function PagerBar({
               className={cn(
                 PAGE_STEP,
                 step === page
-                  ? 'bg-background text-brand-primary ring-1 ring-brand-primary ring-inset'
+                  ? // The tertiary button style.
+                    'bg-foreground text-brand-primary hover:overlay-hover'
                   : 'text-primary hover:bg-foreground hover:text-brand-primary',
               )}
             >
@@ -222,7 +233,7 @@ export function PagerBar({
           {pageWindow(page, pageCount).at(-1)! < pageCount && (
             <span
               aria-hidden
-              className="inline-flex h-9 min-w-9 items-center justify-center text-base text-tertiary"
+              className="inline-flex h-7 min-w-7 items-center justify-center text-sm text-tertiary"
             >
               …
             </span>
