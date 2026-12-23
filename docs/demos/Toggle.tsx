@@ -21,9 +21,9 @@ const VIEWS = [
   { value: 'list', label: 'List', icon: ListBulletedIcon },
 ] as const;
 
-function Icons(props: { inverted?: boolean; start?: 'graph' | 'list' }) {
+function Icons(props: { inverted?: boolean; iconOnly?: boolean; start?: 'graph' | 'list' }) {
   const [value, setValue] = useState<'graph' | 'list'>(props.start ?? 'graph');
-  return <IconButtonToggle options={VIEWS} value={value} onValueChange={setValue} aria-label="Show prices as" inverted={props.inverted} />;
+  return <IconButtonToggle options={VIEWS} value={value} onValueChange={setValue} aria-label="Show prices as" inverted={props.inverted} iconOnly={props.iconOnly} />;
 }
 
 export default function ToggleDemo() {
@@ -44,6 +44,10 @@ export default function ToggleDemo() {
       <Variant label="IconButtonToggle · Graph chosen · List chosen">
         <Icons />
         <Icons start="list" />
+      </Variant>
+      <Variant label="IconButtonToggle iconOnly · Graph chosen · List chosen">
+        <Icons iconOnly />
+        <Icons iconOnly start="list" />
       </Variant>
       <Variant label="IconButtonToggle inverted (on a card)">
         <div className="rounded-lg bg-foreground p-4">

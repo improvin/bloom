@@ -17,8 +17,8 @@ Choosing one of three or more options. For several choices use `MultiSelect`; fo
 
 ## Rules
 
-A Select always fills its container's width: its icon and value at the left, the chevron-down at the right edge. The icon is often a filter icon (`FilterIcon`), for a list's filters. Crop icons are always in the brand colour. Set the width on the container. The exception is `variant="selector"`, a list's filter: it hugs its label, with at least 40px between the label and the chevron, and a label too long for the room is cut with "…".
+A Select always fills its container's width: its icon and value at the left, the chevron-down at the right edge. The icon is often a filter icon (`FilterIcon`), for a list's filters. Crop icons are always in the brand colour. Set the width on the container. The exception is `variant="selector"`, a list's filter: it hugs its label, with at least 20px between the label and the chevron, and a label too long for the room is cut with "…".
 
-The list is as wide as its button and opens 8px below it. The chosen option is ticked.
+The list is at least as wide as its button, wider where its options need it (up to 24rem), and opens 8px below it. The chosen option is ticked.
 
 One icon at most on the button, at the left: the filter icon when the Select filters (then the chosen option's icon shows in the list only), otherwise the chosen option's own icon, such as a crop. An option with no icon, such as All crops, is text only at the very left. The chevron down is always at the right.

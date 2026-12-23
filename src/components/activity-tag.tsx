@@ -51,7 +51,7 @@ function pillClass(tone: ActivityTone | Status, look: TagLook) {
 }
 
 /** ActivityTag's classes, for a tag that is a link (e.g. a router Link to
- * the activity): `interactive` adds the brand border on hover and focus,
+ * the activity): `interactive` adds a border in the text colour on hover and focus,
  * as ActivityTag with `onClick`. */
 export function activityTagClass({
   tone = 'primary',
@@ -65,7 +65,7 @@ export function activityTagClass({
   return cn(
     pillClass(tone, look),
     interactive &&
-      'transition-colors hover:border-brand-primary focus-visible:border-brand-primary focus-visible:outline-none',
+      'transition-colors hover:border-current focus-visible:border-current focus-visible:outline-none',
   );
 }
 
@@ -109,7 +109,7 @@ export function ActivityTag({
       onClick={onClick}
       className={cn(
         classes,
-        'transition-colors hover:border-brand-primary focus-visible:border-brand-primary focus-visible:outline-none',
+        'transition-colors hover:border-current focus-visible:border-current focus-visible:outline-none',
       )}
       {...aria}
     >

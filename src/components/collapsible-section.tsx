@@ -16,6 +16,10 @@ import { useT } from '../lib/text';
 // so the title and the chevron keep exactly the same position in both states;
 // folded, only that row shows, so a card's padding puts the same gap above
 // and below it (vertically centred).
+//
+// Without a background only as a group in a list (Today, Done in My
+// tasks); standing alone it is a card: `card` (decided by Louise, 23 Dec
+// 2026).
 
 export function CollapsibleSection({
   title,
@@ -24,6 +28,7 @@ export function CollapsibleSection({
   defaultOpen = true,
   headingClassName,
   className,
+  card = false,
   children,
 }: {
   title: string;
@@ -33,6 +38,9 @@ export function CollapsibleSection({
   /** The heading's text style: as SectionCard's titles unless given. */
   headingClassName?: string;
   className?: string;
+  /** Standing alone, not a group in a list: on its own card (foreground,
+   * 12px radius, 20px padding). */
+  card?: boolean;
   /** On a card (surface/foreground). The count badge is brand-primary
    * everywhere now, so this no longer changes it. */
   onCard?: boolean;
@@ -46,7 +54,11 @@ export function CollapsibleSection({
       aria-label={title}
       // A container, so an action with `collapse` turns into an icon
       // button where the section is narrow.
-      className={cn('@container flex flex-col gap-3', className)}
+      className={cn(
+        '@container flex flex-col gap-3',
+        card && 'rounded-lg bg-foreground p-5',
+        className,
+      )}
     >
       <div className="flex h-9 items-center justify-between gap-2">
         <h2

@@ -7,7 +7,8 @@ import { cn } from '../lib/utils';
 // dark text colour; the other is only its icon, in the brand colour, a
 // round icon button on the track (its word in its name and in a tooltip
 // on hover). Choosing the other swaps them: the icon moves into the pill,
-// before the word.
+// before the word. `iconOnly`: both are round icon buttons, the chosen one
+// filled in the brand colour, each naming itself in a tooltip on hover.
 
 export interface IconToggleOption<Value extends string> {
   value: Value;
@@ -20,6 +21,7 @@ export function IconButtonToggle<Value extends string>({
   value,
   onValueChange,
   inverted = false,
+  iconOnly = false,
   className,
   'aria-label': ariaLabel,
 }: {
@@ -28,6 +30,8 @@ export function IconButtonToggle<Value extends string>({
   onValueChange: (value: Value) => void;
   /** On a foreground-coloured card: the track in the background grey. */
   inverted?: boolean;
+  /** Icons only, the chosen one filled (for tight spaces). */
+  iconOnly?: boolean;
   className?: string;
   'aria-label': string;
 }) {
@@ -44,26 +48,29 @@ export function IconButtonToggle<Value extends string>({
     >
       {options.map(({ value: option, label, icon: Icon }) => {
         const chosen = option === value;
+        const named = !chosen || iconOnly;
         const button = (
           <button
             key={option}
             type="button"
             aria-pressed={chosen}
-            aria-label={chosen ? undefined : label}
+            aria-label={named ? label : undefined}
             onClick={() => onValueChange(option)}
             className={cn(
               'flex h-8 shrink-0 items-center justify-center gap-2 rounded-full text-small leading-5 whitespace-nowrap transition-colors focus-visible:ring-1 focus-visible:ring-brand-primary focus-visible:outline-none [&_svg]:size-5',
-              chosen
-                ? 'bg-brand-primary pr-4 pl-3 font-medium text-secondary'
-                : 'w-8 text-brand-primary hover:bg-brand-primary/10',
+              chosen && iconOnly
+                ? 'w-8 bg-brand-primary text-secondary'
+                : chosen
+                  ? 'bg-brand-primary pr-4 pl-3 font-medium text-secondary'
+                  : 'w-8 text-brand-primary hover:bg-brand-primary/10',
             )}
           >
             <Icon aria-hidden />
-            {chosen && label}
+            {chosen && !iconOnly && label}
           </button>
         );
-        // The icon-only option names itself in a tooltip on hover.
-        return chosen ? (
+        // An icon-only option names itself in a tooltip on hover.
+        return !named ? (
           button
         ) : (
           <Tooltip key={option} label={label}>

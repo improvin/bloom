@@ -1,14 +1,14 @@
 import { Tooltip as TooltipPrimitive } from 'radix-ui';
 import { useState, type ReactNode } from 'react';
 
-// Sprout's plain Tooltip: a short line of white 13px text in a dark pill
+// Sprout's plain Tooltip: a short line of white 13px text in a dark box (12px corners)
 // (surface/background) outlined in tertiary grey, 8px from what it explains
 // (above by default), shown on hover only (never on focus). Every icon-only
 // button has one, saying what it does (see Button's `tooltip`).
 
 /** The plain tooltip's box, for other tooltips that should match it. */
 export const TOOLTIP_CONTENT =
-  'z-50 rounded-full border border-tertiary bg-background px-3 py-2 text-small leading-5 text-primary shadow-lg';
+  'z-50 rounded-lg border border-tertiary bg-background px-3 py-2 text-small leading-5 text-primary shadow-lg';
 
 export function Tooltip({
   label,

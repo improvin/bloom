@@ -1,6 +1,6 @@
 # Tooltip
 
-A short line of text in a dark pill that explains a control, and TooltipRich, a help icon that opens a caption card.
+A short line of text in a dark box (12px corners) that explains a control, and TooltipRich, a help icon that opens a caption card.
 
 ## Parts
 

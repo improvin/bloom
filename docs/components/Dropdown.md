@@ -9,9 +9,9 @@ Building any new dropdown. Never give a dropdown its own styling or width.
 ## Parts
 
 - `DROPDOWN_SURFACE`, `DROPDOWN_LIST`, `DROPDOWN_OPTION`: classes for Radix Select, DropdownMenu and Popover contents.
-- `DROPDOWN_WIDTH`: the panel's width, always its selector's (`select`, `menu`, `popover`, `field`).
+- `DROPDOWN_WIDTH`: the panel's width (`select`, `menu`, `popover`, `field`): at least its selector's, and wider where the options need it (such as farmer names under a narrow selector), up to 24rem and the room on screen.
 - `DROPDOWN_OFFSET` (8px): the gap below the selector.
-- `SELECTOR_BUTTON`: the selector pill in `filled`, `dark` and `quiet` looks. It hugs its label, with at least 40px between the label and the chevron; a label too long for the room is cut with "…".
+- `SELECTOR_BUTTON`: the selector pill in `filled`, `dark` and `quiet` looks. It hugs its label, with at least 20px between the label and the chevron; a label too long for the room is cut with "…".
 - `DropdownList`, `DropdownOption`: a combobox's list under its field; an option is `active` while hovered or picked with the arrows.
 
 ## Rules

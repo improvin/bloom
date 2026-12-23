@@ -6,20 +6,22 @@ import { cn } from '../lib/utils';
 // blurred, a faint white outline, a deep shadow, 12px corners) with 8px
 // padding and 4px between its options; each option a 48px row of 16px text,
 // 8px corners, darkened and brand-coloured while hovered or picked with the
-// arrows. The panel is as wide as its selector, always, and follows it when
-// it resizes; it opens 8px below it. Every dropdown uses these: the Radix
+// arrows. The panel is at least as wide as its selector and follows it when
+// it resizes; where its options are wider (e.g. farmer names under a narrow
+// selector) it grows to fit them, up to 24rem and the room on screen, so
+// they can be read (decided by Louise, 23 Dec 2026). It opens 8px below. Every dropdown uses these: the Radix
 // Select, menu and popover contents take the classes, the field dropdowns
 // (comboboxes) take DropdownList and DropdownOption. Build new dropdowns
 // from them, never with their own styling or width.
 
 /** The selector button (My farmers' All municipalities and All crops), a
- * filter: a 44px pill that hugs its label, at least 40px between the label
+ * filter: a 44px pill that hugs its label, at least 20px between the label
  * and the brand-primary chevron at its right; a label too long for the
  * room is cut with "…". `filled`, brand-primary with dark text; `dark`, the
  * card grey with white text and a brand-primary outline while hovered or
  * open. */
 export const SELECTOR_BUTTON = {
-  base: 'inline-flex h-11 max-w-full shrink-0 items-center justify-between gap-10 rounded-full border pr-4 pl-5 text-base whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-primary',
+  base: 'inline-flex h-11 max-w-full shrink-0 items-center justify-between gap-5 rounded-full border pr-4 pl-5 text-base whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-primary',
   filled:
     'border-brand-primary bg-brand-primary text-secondary hover:overlay-hover data-[state=open]:overlay-pressed',
   dark: 'border-transparent bg-foreground/85 backdrop-blur-xl text-primary hover:border-brand-primary data-[state=open]:border-brand-primary',
@@ -57,13 +59,17 @@ export const DROPDOWN_OPTION =
 export const DROPDOWN_OPTION_HOVER =
   'hover:bg-black/30 hover:text-brand-primary focus-visible:bg-black/30 focus-visible:text-brand-primary';
 
-/** The panel's width: its selector's, by how it is placed. */
+/** The panel's width: at least its selector's, by how it is placed, and
+ * wider where its options need it, up to 24rem and the room on screen. */
 export const DROPDOWN_WIDTH = {
-  select: 'w-(--radix-select-trigger-width)',
-  menu: 'w-(--radix-dropdown-menu-trigger-width)',
-  popover: 'w-(--radix-popover-trigger-width)',
+  select:
+    'w-max min-w-(--radix-select-trigger-width) max-w-[min(24rem,var(--radix-select-content-available-width))]',
+  menu: 'w-max min-w-(--radix-dropdown-menu-trigger-width) max-w-[min(24rem,var(--radix-dropdown-menu-content-available-width))]',
+  popover:
+    'w-max min-w-(--radix-popover-trigger-width) max-w-[min(24rem,var(--radix-popover-content-available-width))]',
   /** Under its field, in the field's `relative` box. */
-  field: 'absolute inset-x-0 top-full',
+  field:
+    'absolute top-full left-0 w-max min-w-full max-w-[min(24rem,calc(100vw-2rem))]',
 } as const;
 
 /** A field's dropdown list (a combobox's listbox), under the field. */

@@ -16,11 +16,15 @@ export interface MoreMenuItem {
 export function MoreMenu({
   label,
   items,
+  variant = 'ghost',
   className,
 }: {
   /** The button's accessible name, e.g. "More for this call". */
   label: string;
   items: MoreMenuItem[];
+  /** ghost: the dots alone. secondary: a secondary icon button (outlined
+   * in the brand colour), beside other secondary buttons. */
+  variant?: 'ghost' | 'secondary';
   className?: string;
 }) {
   if (items.length === 0) {
@@ -31,7 +35,10 @@ export function MoreMenu({
       <DropdownMenu.Trigger
         aria-label={label}
         className={cn(
-          'inline-flex size-9 shrink-0 items-center justify-center rounded-full text-primary hover:bg-hover focus-visible:ring-1 focus-visible:ring-brand-primary focus-visible:outline-none data-[state=open]:bg-hover',
+          'inline-flex size-9 shrink-0 items-center justify-center rounded-full focus-visible:outline-none',
+          variant === 'secondary'
+            ? 'border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-secondary hover:overlay-hover focus-visible:bg-brand-primary focus-visible:text-secondary data-[state=open]:bg-brand-primary data-[state=open]:text-secondary'
+            : 'text-primary hover:bg-hover focus-visible:ring-1 focus-visible:ring-brand-primary data-[state=open]:bg-hover',
           className,
         )}
       >
