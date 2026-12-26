@@ -26,6 +26,7 @@ export function MultiSelect({
   options,
   allLabel,
   variant = 'dark',
+  size = 'default',
   className,
   'aria-label': ariaLabel,
 }: {
@@ -35,6 +36,8 @@ export function MultiSelect({
   /** Shown when nothing is chosen, and as the menu item that clears it. */
   allLabel: string;
   variant?: 'filled' | 'dark';
+  /** `sm`: the small selector (36px). */
+  size?: 'default' | 'sm';
   className?: string;
   'aria-label': string;
 }) {
@@ -61,13 +64,14 @@ export function MultiSelect({
         className={cn(
           SELECTOR_BUTTON.base,
           SELECTOR_BUTTON[variant],
+          size === 'sm' && SELECTOR_BUTTON.sm,
           className,
         )}
       >
         <span className="min-w-0 truncate">{label}</span>
         <ChevronDownIcon
           className={cn(
-            'size-6',
+            size === 'sm' ? 'size-5' : 'size-6',
             variant === 'filled' ? 'text-secondary' : 'text-brand-primary',
           )}
         />

@@ -117,6 +117,12 @@ Names of crops and other things are capitalised: "Malting barley", not
 - **Typing in a field.** Text being typed is brand-primary; once the field
   is left it is white. An empty field shows short guiding text in tertiary
   grey that says what to do, such as "Type to search".
+- **Search bars.** A search bar is never wider than 600px, however wide
+  its row (`SEARCH_MAX_WIDTH`).
+- **Small cards.** A single figure sits on a `SmallCard`: outlined, 16px
+  padding, its label 13px in white with the unit in grey after it. Every
+  outlined card's label is set the same way (`SmallCardLabel`), never in
+  caps.
 - **Tags, sparingly.** Show a status tag only when something needs
   attention (Overdue) or to make clear nothing more is needed (Completed).
   The default state shows no status: a task that is simply open has no tag.

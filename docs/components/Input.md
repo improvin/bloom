@@ -12,3 +12,7 @@ Every single-line text entry: search, names, numbers. While a field has focus, t
 - `icon`: an icon inside the field at the left, 20px, in brand-primary. A search bar always has the magnifier (`SearchIcon`).
 
 Every prop of a native `<input>`. Give it a visible label or an `aria-label`.
+
+## Search bar width
+
+A search bar is never wider than 600px, however wide its row (decided by Louise, 26 Dec 2026). The `pill` shape applies it; a search bar built by hand takes `SEARCH_MAX_WIDTH` (`max-w-[600px]`).

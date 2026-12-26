@@ -6,13 +6,14 @@ import { useT } from '../lib/text';
 
 // Previous / next as outlined round icon buttons (‹ ›, their names in a
 // tooltip on hover) with the page number. `round` is the farmer list's look:
-// "Page 1 of 9" (the current page in brand-primary), then two outlined round
-// steps (as the outline Button): a brand-primary outline and chevron, filled
-// in the brand colour on hover; grey when there is no step.
+// "Page 1 of 9" (the current page in white), then two outlined round steps
+// (as the outline Button): a white outline and chevron, filled in white on
+// hover; grey when there is no step (white, not brand: decided by Louise,
+// 26 Dec 2026).
 
 /** The outline Button's look, for the steps that are not Buttons. */
 const OUTLINED =
-  'border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-secondary hover:overlay-hover focus-visible:bg-brand-primary focus-visible:text-secondary disabled:border-grey-300 disabled:text-disabled';
+  'border border-(--text-color-primary) text-primary hover:bg-(--text-color-primary) hover:text-secondary focus-visible:bg-(--text-color-primary) focus-visible:text-secondary disabled:border-grey-300 disabled:text-disabled';
 
 /** An outlined round step, 28px (every pagination button is 28px). */
 const ROUND_STEP = cn(
@@ -148,8 +149,8 @@ export function pageWindow(page: number, pageCount: number): number[] {
 }
 
 /** A page step, 28px round as ‹ and ›:
- * brand text, a dark fill on hover; the current page in the tertiary
- * button style (the foreground grey, brand text). */
+ * white text, a dark fill on hover; the current page in the tertiary
+ * button style (the foreground grey, white text). */
 const PAGE_STEP =
   'inline-flex size-7 shrink-0 items-center justify-center gap-1 rounded-full px-0 text-sm font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-primary disabled:pointer-events-none [&_svg]:size-5';
 
@@ -158,7 +159,7 @@ const PAGE_STEP =
  * bottom of the page over a shadow that fades the list out under it, in
  * the bottom right corner on desktop (40px from the right edge), centred
  * on a phone: an outlined ‹ icon button, three page numbers (the current one in the tertiary
- * button style: the foreground grey, numbered in the brand colour), an outlined › icon button.
+ * button style: the foreground grey, numbered in white), an outlined › icon button.
  */
 export function PagerBar({
   page,
@@ -222,8 +223,8 @@ export function PagerBar({
                 PAGE_STEP,
                 step === page
                   ? // The tertiary button style.
-                    'bg-foreground text-brand-primary hover:overlay-hover'
-                  : 'text-primary hover:bg-foreground hover:text-brand-primary',
+                    'bg-foreground text-primary hover:overlay-hover'
+                  : 'text-primary hover:bg-foreground',
               )}
             >
               {step}

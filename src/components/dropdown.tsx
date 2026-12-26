@@ -31,6 +31,15 @@ export const SELECTOR_BUTTON = {
    * card. */
   quiet:
     'border-brand-primary bg-transparent text-brand-primary hover:bg-brand-primary hover:text-secondary hover:overlay-hover focus-visible:bg-brand-primary focus-visible:text-secondary focus-visible:overlay-hover data-[state=open]:bg-brand-primary data-[state=open]:text-secondary data-[state=open]:overlay-pressed',
+  /** Filled as the tertiary Button, on a card: the page's grey, brand
+   * text and chevron, darker while hovered or open (e.g. the delivery
+   * point on Today's price, decided by Louise, 26 Dec 2026). */
+  tertiary:
+    'border-transparent bg-background text-brand-primary hover:overlay-hover focus-visible:overlay-hover data-[state=open]:overlay-pressed',
+  /** The small selector, after the small button: 36px, 13px text, 12px
+   * before its 20px chevron. The filters on My farmers and on My tasks &
+   * Reach-outs (decided by Louise, 26 Dec 2026). */
+  sm: 'h-9 gap-3 pr-3 pl-4 text-small',
 } as const;
 
 /** The gap between a selector and its dropdown, in px (Radix popups). */

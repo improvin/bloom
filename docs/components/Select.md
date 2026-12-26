@@ -9,7 +9,8 @@ Choosing one of three or more options. For several choices use `MultiSelect`; fo
 ## Props
 
 - `value`, `onValueChange`, `options` (`{ value, label }`).
-- `variant`: `default` (filled with the floating glass, as FloatingCard: the foreground grey at 85% over a 24px blur; a brand-primary outline while hovered or open) | `filled` (brand-primary pill, dark text: a list's main filters) | `selector` (the dark selector button) | `quiet` (outlined, no fill).
+- `variant`: `default` (filled with the floating glass, as FloatingCard: the foreground grey at 85% over a 24px blur; a brand-primary outline while hovered or open) | `filled` (brand-primary pill, dark text: a list's main filters) | `selector` (the dark selector button) | `quiet` (outlined, no fill) | `tertiary` (filled as the tertiary Button, on a card: the page's grey with brand text; it hugs its label as `selector`).
+- `size`: `default` (44px) | `sm` (36px, 13px text; on `selector` and `tertiary` too, e.g. a list's filters).
 - `size`: `default` | `sm`.
 - `icon`: before the value, saying what kind of thing is chosen. It takes the brand colour, as the chevron (dark on `filled`).
 - `options[].icon`: an option's own icon, such as a crop's `CropIcon`, shown before its label in the list and on the button once chosen, in the brand colour.

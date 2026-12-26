@@ -49,7 +49,7 @@ export function Select({
   size?: 'default' | 'sm';
   /** `selector`: the selector button (as My farmers' All crops), one
    * choice; `quiet`: the same with no fill, in the brand colour. */
-  variant?: 'default' | 'filled' | 'selector' | 'quiet';
+  variant?: 'default' | 'filled' | 'selector' | 'quiet' | 'tertiary';
   disabled?: boolean;
   title?: string;
   /** Before the value, e.g. what kind of thing is chosen. */
@@ -67,15 +67,20 @@ export function Select({
         aria-label={ariaLabel}
         title={title}
         className={
-          variant === 'selector' || variant === 'quiet'
+          variant === 'selector' ||
+          variant === 'quiet' ||
+          variant === 'tertiary'
             ? cn(
                 SELECTOR_BUTTON.base,
                 variant === 'quiet'
                   ? SELECTOR_BUTTON.quiet
-                  : SELECTOR_BUTTON.dark,
+                  : variant === 'tertiary'
+                    ? SELECTOR_BUTTON.tertiary
+                    : SELECTOR_BUTTON.dark,
                 // The selector hugs its value (SELECTOR_BUTTON); the quiet one
                 // fills its container, as every other Select.
                 variant === 'quiet' && 'w-full',
+                size === 'sm' && SELECTOR_BUTTON.sm,
                 className,
               )
             : cn(
@@ -129,6 +134,7 @@ export function Select({
             </span>
             {variant !== 'selector' &&
               variant !== 'quiet' &&
+              variant !== 'tertiary' &&
               options.map(option => (
                 <span
                   key={option.value}
@@ -151,7 +157,13 @@ export function Select({
                 : variant === 'quiet'
                   ? 'text-current'
                   : 'text-brand-primary',
-              size === 'default' ? 'size-6' : 'size-4',
+              size === 'default'
+                ? 'size-6'
+                : variant === 'selector' ||
+                    variant === 'quiet' ||
+                    variant === 'tertiary'
+                  ? 'size-5'
+                  : 'size-4',
             )}
           />
         </SelectPrimitive.Icon>

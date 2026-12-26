@@ -14,7 +14,9 @@ import { Tooltip } from './tooltip';
 // metrics" in Sprout): a 24px brand-primary icon on the left of a 16px brand-primary
 // title in sentence case, and a chevron on the right that folds the card to
 // its header (it then hugs it, even in a grid row). 24px padding all round.
-// An action (e.g. a toggle) sits before the chevron; where the card is too
+// An action (e.g. a toggle) sits before the chevron, 12px from it (the
+// default for any button beside a chevron button, as on Today's market
+// update; decided by Louise, 26 Dec 2026); where the card is too
 // narrow for it beside the title, it moves down to a line of its own rather
 // than wrapping the title. A collapsing button (Button `collapse`) stays
 // beside the title instead, as an icon button with its label in a tooltip.
